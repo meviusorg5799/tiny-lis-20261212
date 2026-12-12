@@ -1,6 +1,4 @@
-o=open;from os import*;from bisect import*
-g=getenv;n=next;i=g('MAKEFUN_INPUT_DIR','/input');f,=listdir(i);a=map(int,o(i+'/'+f).read().split());w=o(g('MAKEFUN_OUTPUT_DIR','/output')+'/'+f[:-2]+'out','w')
+import os,bisect as b;i,o=[v+'/'for k,v in os.environ.items()if'PUT'in k];f,=os.listdir(i);a=map(int,open(i+f).read().split());n=next;w=open(o+f[:-2]+'out','w')
 for _ in[0]*n(a):
- t=[]
- for _ in[0]*n(a):j=bisect_left(t,x:=n(a));t[j:j+1]=x,
+ for _ in(t:=[])or[0]*n(a):j=b.bisect(t,x:=n(a));t[j:j+1]=x+1,
  print(len(t),file=w)
